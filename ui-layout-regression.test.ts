@@ -7,11 +7,11 @@ describe("home hud layout regression", () => {
   const tabSource = readFileSync(join(process.cwd(), "app/(tabs)/_layout.tsx"), "utf8");
 
   it("restores the requested gray apple hud shell", () => {
-    expect(homeSource).toContain('backgroundColor: "#B7BBC2"');
+    expect(homeSource).toContain('backgroundColor: "#D8DBDF"');
     expect(homeSource).toContain("providerPill");
     expect(homeSource).toContain("mainStack");
     expect(homeSource).toContain("cardShell");
-    expect(homeSource).toContain('backgroundColor: "#D0D3D9"');
+    expect(homeSource).toContain('borderColor: "#E8EAEE"');
   });
 
   it("keeps the large traffic signal card with rotating go slow stop states", () => {
@@ -26,7 +26,7 @@ describe("home hud layout regression", () => {
     expect(homeSource).toContain('justifyContent: "flex-start"');
     expect(homeSource).toContain('paddingTop: 16');
     expect(homeSource).toContain('marginTop: 54');
-    expect(homeSource).toContain('fontSize: 74');
+    expect(homeSource).toContain('homeMasterSettings.sizes.signalTitle');
   });
 
   it("keeps only the enlarged speed panel in the middle info area", () => {

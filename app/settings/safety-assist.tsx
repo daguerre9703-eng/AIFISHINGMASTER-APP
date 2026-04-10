@@ -23,10 +23,10 @@ import {
 import { ScreenContainer } from "@/components/screen-container";
 import {
   setLDWEnabled,
-  setSpeedLimitAlertEnabled,
 } from "@/lib/lane-departure-warning";
 import {
   setTSREnabled,
+  setSpeedLimitAlertEnabled,
 } from "@/lib/traffic-sign-recognition";
 import {
   setAdvanceNotificationMode,
