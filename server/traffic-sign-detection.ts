@@ -111,6 +111,29 @@ export const trafficSignDetectionRouter = router({
       },
     });
 
-    return response;
+    const rawContent = response.choices[0]?.message.content;
+    const contentText = typeof rawContent === "string" ? rawContent : "{}";
+    const parsed = JSON.parse(contentText) as {
+      signDetected: boolean;
+      signType: string;
+      speedLimit: number | null;
+      description: string;
+      confidence: number;
+    };
+
+    return {
+      signDetected: parsed.signDetected ?? false,
+      signType: (parsed.signType ?? "unknown") as
+        | "speed_limit"
+        | "school_zone"
+        | "stop"
+        | "warning"
+        | "prohibition"
+        | "unknown",
+      speedLimit: parsed.speedLimit ?? null,
+      description:
+        (parsed.description ?? "표지판 감지 결과 없음").trim() || "표지판 감지 결과 없음",
+      confidence: Math.min(1, Math.max(0, Number(parsed.confidence ?? 0))),
+    };
   }),
 });

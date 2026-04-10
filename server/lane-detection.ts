@@ -109,6 +109,32 @@ export const laneDetectionRouter = router({
       },
     });
 
-    return response;
+    const rawContent = response.choices[0]?.message.content;
+    const contentText = typeof rawContent === "string" ? rawContent : "{}";
+    const parsed = JSON.parse(contentText) as {
+      laneDetected: boolean;
+      lanePosition: string;
+      leftLaneVisible: boolean;
+      rightLaneVisible: boolean;
+      distanceToLeftLane: number | null;
+      distanceToRightLane: number | null;
+      confidence: number;
+      reasoning: string;
+    };
+
+    return {
+      laneDetected: parsed.laneDetected ?? false,
+      lanePosition: (parsed.lanePosition ?? "unknown") as
+        | "center"
+        | "left_side"
+        | "right_side"
+        | "unknown",
+      leftLaneVisible: parsed.leftLaneVisible ?? false,
+      rightLaneVisible: parsed.rightLaneVisible ?? false,
+      distanceToLeftLane: parsed.distanceToLeftLane ?? null,
+      distanceToRightLane: parsed.distanceToRightLane ?? null,
+      confidence: Math.min(1, Math.max(0, Number(parsed.confidence ?? 0))),
+      reasoning: (parsed.reasoning ?? "차선 감지 결과 없음").trim() || "차선 감지 결과 없음",
+    };
   }),
 });

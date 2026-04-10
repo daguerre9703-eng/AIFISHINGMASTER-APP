@@ -13,7 +13,6 @@ import {
   Switch,
   Text,
   View,
-  Slider,
 } from "react-native";
 
 import { ScreenContainer } from "@/components/screen-container";
@@ -122,15 +121,28 @@ export default function DisplaySettingsScreen() {
             </Text>
             <View style={styles.sliderContainer}>
               <MaterialIcons name="brightness-low" size={20} color="#6b7280" />
-              <Slider
-                style={styles.slider}
-                minimumValue={0.3}
-                maximumValue={1.0}
-                value={hudBrightness}
-                onValueChange={setHudBrightness}
-                minimumTrackTintColor="#3b82f6"
-                maximumTrackTintColor="#cbd5e1"
-              />
+              <Pressable
+                style={styles.sliderStepBtn}
+                onPress={() => setHudBrightness((v) => Math.max(0.3, Math.round((v - 0.1) * 10) / 10))}
+                accessibilityLabel="밝기 감소"
+              >
+                <Text style={styles.sliderStepBtnText}>−</Text>
+              </Pressable>
+              <View style={styles.sliderTrack}>
+                <View
+                  style={[
+                    styles.sliderFill,
+                    { width: `${Math.round(((hudBrightness - 0.3) / 0.7) * 100)}%` },
+                  ]}
+                />
+              </View>
+              <Pressable
+                style={styles.sliderStepBtn}
+                onPress={() => setHudBrightness((v) => Math.min(1.0, Math.round((v + 0.1) * 10) / 10))}
+                accessibilityLabel="밝기 증가"
+              >
+                <Text style={styles.sliderStepBtnText}>+</Text>
+              </Pressable>
               <MaterialIcons name="brightness-high" size={20} color="#6b7280" />
             </View>
           </View>
@@ -283,6 +295,32 @@ const styles = StyleSheet.create({
   },
   slider: {
     flex: 1,
+  },
+  sliderTrack: {
+    flex: 1,
+    height: 4,
+    backgroundColor: "#cbd5e1",
+    borderRadius: 2,
+    overflow: "hidden",
+  },
+  sliderFill: {
+    height: "100%",
+    backgroundColor: "#3b82f6",
+    borderRadius: 2,
+  },
+  sliderStepBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: "#e5e7eb",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  sliderStepBtnText: {
+    fontSize: 18,
+    fontWeight: "600",
+    color: "#374151",
+    lineHeight: 22,
   },
   infoCard: {
     flexDirection: "row",
